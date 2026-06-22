@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Live Matrix 20 Data</title>
+
+<style>
+body {
+  background: black;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 20px;
+}
+
+.block {
+  border: 1px solid #555;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.header, .row {
+  display: flex;
+}
+
+.cell {
+  width: 60px;
+  height: 30px;
+  margin: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  border-radius: 4px;
+}
+
+.up { background: green; }
+.down { background: red; }
+
+.title {
+  margin-bottom: 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>LIVE UP / DOWN (20 DATA)</h2>
+
+<div class="container">
+
+  <!-- 5 MIN -->
+  <div class="block">
+    <div class="title">5 MIN</div>
+    <div class="header">
+      <div class="cell">BTC</div>
+      <div class="cell">SOL</div>
+      <div class="cell">ETH</div>
+    </div>
+    <div id="table5"></div>
+  </div>
+
+  <!-- 15 MIN -->
+  <div class="block">
+    <div class="title">15 MIN</div>
+    <div class="header">
+      <div class="cell">BTC</div>
+      <div class="cell">SOL</div>
+      <div class="cell">ETH</div>
+    </div>
+    <div id="table15"></div>
+  </div>
+
+</div>
+
+<script>
+
+function randomSignal() {
+  return Math.random() > 0.5 ? "up" : "down";
+}
+
+function createRow() {
+  let row = document.createElement("div");
+  row.className = "row";
+
+  for (let i = 0; i < 3; i++) {
+    let cell = document.createElement("div");
+    let signal = randomSignal();
+
+    cell.className = "cell " + signal;
+    cell.innerText = signal.toUpperCase();
+
+    row.appendChild(cell);
+  }
+
+  return row;
+}
+
+function updateTable(id) {
+  let table = document.getElementById(id);
+
+  let newRow = createRow();
+  table.prepend(newRow); // new upar
+
+  // max 20 rows
+  if (table.children.length > 20) {
+    table.removeChild(table.lastChild);
+  }
+}
+
+// initial fill (start me blank na ho)
+for(let i=0;i<20;i++){
+  updateTable("table5");
+  updateTable("table15");
+}
+
+// live update
+setInterval(() => {
+  updateTable("table5");
+  updateTable("table15");
+}, 3000);
+
+</script>
+
+</body>
+</html>
